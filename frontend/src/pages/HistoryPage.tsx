@@ -1,9 +1,11 @@
 import { useEffect, useState } from 'react';
+import { Download } from 'lucide-react';
 import { api } from '../lib/api';
 import { CATEGORY_LABELS } from '../lib/constants';
+import { downloadFile, toCsv } from '../lib/exportHistory';
 import { formatDate, formatPercent } from '../lib/formatters';
 import type { ClassificationResult } from '../types';
-import { Card, EmptyState, ErrorBanner, RecyclabilityBadge, Spinner } from '../components/ui/UiPrimitives';
+import { Button, Card, EmptyState, ErrorBanner, RecyclabilityBadge, Spinner } from '../components/ui/UiPrimitives';
 
 export function HistoryPage() {
   const [items, setItems] = useState<ClassificationResult[]>([]);
@@ -29,18 +31,26 @@ export function HistoryPage() {
       .finally(() => setLoading(false));
   }, [category, recyclability]);
 
+  const handleExportCsv = () => {
+    downloadFile(toCsv(items), 'ecovision-history.csv', 'text/csv;charset=utf-8;');
+  };
+
+  const handleExportJson = () => {
+    downloadFile(JSON.stringify(items, null, 2), 'ecovision-history.json', 'application/json');
+  };
+
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-slate-900">Classification History</h1>
-          <p className="text-sm text-slate-600">{total} stored record(s).</p>
+          <h1 className="text-2xl font-bold text-slate-900 dark:text-slate-100">Classification History</h1>
+          <p className="text-sm text-slate-600 dark:text-slate-400">{total} stored record(s).</p>
         </div>
         <div className="flex flex-wrap gap-2">
           <select
             value={category}
             onChange={(e) => setCategory(e.target.value)}
-            className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm"
+            className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
           >
             <option value="">All Categories</option>
             {Object.entries(CATEGORY_LABELS).map(([k, v]) => (
@@ -50,13 +60,19 @@ export function HistoryPage() {
           <select
             value={recyclability}
             onChange={(e) => setRecyclability(e.target.value)}
-            className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm"
+            className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
           >
             <option value="">All Recyclability</option>
             <option value="recyclable">Recyclable</option>
             <option value="conditional">Conditional</option>
             <option value="non_recyclable">Non-Recyclable</option>
           </select>
+          <Button variant="secondary" disabled={items.length === 0} onClick={handleExportCsv}>
+            <Download className="h-4 w-4" /> CSV
+          </Button>
+          <Button variant="secondary" disabled={items.length === 0} onClick={handleExportJson}>
+            <Download className="h-4 w-4" /> JSON
+          </Button>
         </div>
       </div>
 
