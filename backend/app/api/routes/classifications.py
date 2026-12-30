@@ -1,6 +1,6 @@
 """Waste image upload, camera capture, and feedback endpoints."""
 
-from typing import Optional
+from typing import List, Optional
 
 from fastapi import APIRouter, Depends, File, HTTPException, UploadFile, status
 from sqlalchemy.orm import Session
@@ -14,6 +14,7 @@ from backend.app.schemas.classification import (
     FeedbackResponse,
 )
 from backend.app.schemas.common import MessageResponse
+from backend.app.services.batch_service import classify_batch
 from backend.app.services.classification_service import (
     classify_and_save,
     get_classification_by_id,
@@ -94,3 +95,16 @@ def add_feedback(
         user=current_user,
     )
     return fb
+
+
+@router.post("/batch", status_code=status.HTTP_200_OK)
+async def predict_batch(
+    files: List[UploadFile] = File(...),
+    db: Session = Depends(get_db),
+    current_user: Optional[User] = Depends(get_optional_user),
+):
+    uploads = []
+    for f in files:
+        content = await f.read()
+        uploads.append((f.filename or "upload.jpg", f.content_type, content))
+    return classify_batch(db=db, uploads=uploads, user=current_user)
