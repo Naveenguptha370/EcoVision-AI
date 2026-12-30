@@ -21,6 +21,7 @@ from backend.app.api.routes import (
 from backend.app.core.config import get_settings
 from backend.app.core.exceptions import register_exception_handlers
 from backend.app.core.logging import configure_logging
+from backend.app.core.rate_limit import SlidingWindowRateLimiter
 from backend.app.db.database import SessionLocal, init_db
 from backend.app.db.seed import seed_database
 
@@ -59,6 +60,13 @@ def create_app() -> FastAPI:
         response.headers["X-Frame-Options"] = "DENY"
         response.headers["Referrer-Policy"] = "strict-origin-when-cross-origin"
         return response
+
+    if settings.RATE_LIMIT_ENABLED:
+        limiter = SlidingWindowRateLimiter(
+            max_requests=settings.RATE_LIMIT_MAX_REQUESTS,
+            window_seconds=settings.RATE_LIMIT_WINDOW_SECONDS,
+        )
+        app.middleware("http")(limiter)
 
     register_exception_handlers(app)
 

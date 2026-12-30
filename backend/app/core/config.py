@@ -31,6 +31,10 @@ class Settings(BaseSettings):
     MODEL_CONFIDENCE_THRESHOLD: float = 0.60
     MODEL_UNCERTAINTY_MARGIN: float = 0.15
 
+    RATE_LIMIT_ENABLED: bool = False
+    RATE_LIMIT_MAX_REQUESTS: int = 60
+    RATE_LIMIT_WINDOW_SECONDS: int = 60
+
     CORS_ORIGINS: str = "http://localhost:5173,http://localhost:3000"
 
     INITIAL_ADMIN_EMAIL: str = ""
