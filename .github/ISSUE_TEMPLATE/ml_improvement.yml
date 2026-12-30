@@ -1,0 +1,23 @@
+name: ML Model / Dataset Improvement
+description: Propose dataset curation, preprocessing, training, or evaluation improvements.
+title: "[ML]: "
+labels: ["machine-learning"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary
+    validations:
+      required: true
+  - type: textarea
+    id: dataset
+    attributes:
+      label: Dataset & License Verification
+      description: Specify dataset source and license if applicable.
+  - type: textarea
+    id: metrics
+    attributes:
+      label: Evaluation Metrics & Validation Plan
+      description: Describe Accuracy, Precision, Recall, F1, and confusion matrix checks.
+    validations:
+      required: true
