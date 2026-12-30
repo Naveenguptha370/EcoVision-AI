@@ -24,3 +24,11 @@ npm run build
 docker build -f docker/backend.Dockerfile -t ecovision-backend:test .
 docker build -f docker/frontend.Dockerfile -t ecovision-frontend:test .
 ```
+
+## End-to-End Tests (Playwright)
+
+```bash
+cd frontend
+npx playwright install chromium
+npx playwright test
+```
