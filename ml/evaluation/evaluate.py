@@ -48,6 +48,7 @@ def evaluate_checkpoint(checkpoint_path: Path, test_dir: Path, batch_size: int =
     import torch
     from torch.utils.data import DataLoader
     from torchvision.datasets import ImageFolder
+
     from ml.preprocessing.transforms import build_eval_transforms
     from ml.training.model import build_classifier
 

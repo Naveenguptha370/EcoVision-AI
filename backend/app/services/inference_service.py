@@ -2,9 +2,9 @@
 
 from __future__ import annotations
 
+import time
 from dataclasses import dataclass
 from pathlib import Path
-import time
 from typing import Dict, List
 
 from backend.app.core.config import get_settings
@@ -54,6 +54,7 @@ class WasteInferenceService:
             return
         try:
             import torch
+
             from ml.training.model import build_classifier
 
             ckpt = torch.load(model_path, map_location="cpu", weights_only=True)
@@ -111,6 +112,7 @@ class WasteInferenceService:
 
         if self.model_loaded and self.model is not None:
             import torch
+
             from ml.preprocessing.transforms import build_eval_transforms
 
             transform = build_eval_transforms(self.image_size)
