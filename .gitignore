@@ -1,0 +1,71 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual environments
+venv/
+env/
+ENV/
+.venv/
+
+# Environment variables & secrets
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+
+# Node / Frontend
+node_modules/
+frontend/dist/
+frontend/build/
+frontend/.vite/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Databases & uploads
+*.db
+*.sqlite
+*.sqlite3
+uploads/
+backend/uploads/
+
+# ML datasets & large weights
+ml/datasets/raw/
+ml/datasets/processed/
+ml/models/*.pt
+ml/models/*.pth
+ml/models/*.onnx
+ml/models/*.h5
+ml/evaluation/outputs/
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
