@@ -80,8 +80,7 @@ def main(argv: list[str] | None = None) -> int:
         print(f"Downloaded successfully. SHA-256: {sha256_file(target)}")
     else:
         print(
-            f"Manual download recommended from {ds['url']}.
-"
+            f"Manual download recommended from {ds['url']}.\n"
             f"Place extracted class folders inside: {args.output_dir / ds['id']}"
         )
     return 0

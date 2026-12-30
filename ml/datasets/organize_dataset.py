@@ -4,9 +4,9 @@ from __future__ import annotations
 
 import argparse
 import json
-from pathlib import Path
 import random
 import shutil
+from pathlib import Path
 from typing import Dict, List, Tuple
 
 from ml.categories import CATEGORY_KEYS

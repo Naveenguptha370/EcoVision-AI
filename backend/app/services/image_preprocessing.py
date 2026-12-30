@@ -2,8 +2,8 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass
 import io
+from dataclasses import dataclass
 from typing import Tuple
 
 from PIL import Image, ImageOps, UnidentifiedImageError

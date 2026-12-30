@@ -6,9 +6,9 @@ import io
 import os
 from pathlib import Path
 
+import pytest
 from fastapi.testclient import TestClient
 from PIL import Image
-import pytest
 
 os.environ.setdefault("DATABASE_URL", "sqlite:///./test_ecovision.db")
 os.environ.setdefault("SECRET_KEY", "test-secret-key-for-pytest-only")
