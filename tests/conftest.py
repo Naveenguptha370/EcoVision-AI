@@ -4,13 +4,12 @@ from __future__ import annotations
 
 import io
 import os
-from pathlib import Path
 
 import pytest
 from fastapi.testclient import TestClient
 from PIL import Image
 
-os.environ.setdefault("DATABASE_URL", "sqlite:///./test_ecovision.db")
+os.environ["DATABASE_URL"] = "sqlite:///./test_ecovision.db"
 os.environ.setdefault("SECRET_KEY", "test-secret-key-for-pytest-only")
 
 from backend.app.db.database import Base, SessionLocal, engine
@@ -26,12 +25,6 @@ def reset_database():
         seed_database(db)
     yield
     Base.metadata.drop_all(bind=engine)
-    db_file = Path("test_ecovision.db")
-    if db_file.exists():
-        try:
-            db_file.unlink()
-        except OSError:
-            pass
 
 
 @pytest.fixture
