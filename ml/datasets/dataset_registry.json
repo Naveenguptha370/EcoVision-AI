@@ -1,0 +1,56 @@
+{
+  "schema_version": "1.0",
+  "note": "Raw datasets are NOT committed to this repository. Download from original upstream sources and comply with each dataset's license.",
+  "datasets": [
+    {
+      "id": "trashnet",
+      "name": "TrashNet",
+      "author": "Gary Thung & Mindy Yang",
+      "url": "https://github.com/garythung/trashnet",
+      "license": "MIT / Research use (verify upstream LICENSE before redistribution)",
+      "classes": ["glass", "paper", "cardboard", "plastic", "metal", "trash"],
+      "category_mapping": {
+        "glass": "glass",
+        "paper": "paper",
+        "cardboard": "cardboard",
+        "plastic": "plastic",
+        "metal": "metal",
+        "trash": "general_waste"
+      },
+      "limitations": "Controlled white-background studio lighting; ~2,527 images; lacks organic_waste and electronic_waste classes."
+    },
+    {
+      "id": "taco",
+      "name": "TACO (Trash Annotations in Context)",
+      "author": "Pedro F. Proença & Pedro Simões",
+      "url": "http://tacodataset.org/",
+      "license": "CC BY 4.0",
+      "classes": "60 litter super-categories with COCO bounding boxes/segmentations",
+      "category_mapping": {
+        "Plastic bottle": "plastic",
+        "Glass bottle": "glass",
+        "Drink can": "metal",
+        "Carton": "other_recyclable",
+        "Corrugated carton": "cardboard",
+        "Paper": "paper",
+        "Food waste": "organic_waste",
+        "Battery": "electronic_waste",
+        "Styrofoam piece": "other_non_recyclable"
+      },
+      "limitations": "Real-world outdoor scenes with class imbalance; requires COCO crop extraction or object detection training."
+    },
+    {
+      "id": "waste_classification_data",
+      "name": "Waste Classification Data (Organic vs Recyclable)",
+      "author": "Sashaank Sekar (Kaggle)",
+      "url": "https://www.kaggle.com/datasets/techsash/waste-classification-data",
+      "license": "ODbL / Kaggle Terms (verify current Kaggle dataset page)",
+      "classes": ["O (Organic)", "R (Recyclable)"],
+      "category_mapping": {
+        "O": "organic_waste",
+        "R": "other_recyclable"
+      },
+      "limitations": "Binary labels only; useful for supplementing organic_waste samples."
+    }
+  ]
+}
