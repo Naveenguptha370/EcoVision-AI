@@ -1,0 +1,44 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ecovision-backend
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: ecovision-backend
+  template:
+    metadata:
+      labels:
+        app: ecovision-backend
+    spec:
+      containers:
+        - name: api
+          image: ecovision-backend:latest
+          ports:
+            - containerPort: 8000
+          env:
+            - name: APP_ENV
+              value: production
+            - name: SECRET_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: ecovision-secrets
+                  key: secret-key
+          readinessProbe:
+            httpGet:
+              path: /api/v1/health
+              port: 8000
+            initialDelaySeconds: 5
+            periodSeconds: 10
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: ecovision-backend
+spec:
+  selector:
+    app: ecovision-backend
+  ports:
+    - port: 80
+      targetPort: 8000
