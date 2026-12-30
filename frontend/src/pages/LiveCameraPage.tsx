@@ -3,6 +3,7 @@ import { Camera, Pause, Play, VideoOff } from 'lucide-react';
 import { api } from '../lib/api';
 import type { ClassificationResult } from '../types';
 import { Button, Card, ErrorBanner } from '../components/ui/UiPrimitives';
+import { BoundingBoxOverlay, type OverlayBox } from '../components/waste/BoundingBoxOverlay';
 import { PredictionResultCard } from '../components/waste/PredictionResultCard';
 
 export function LiveCameraPage() {
@@ -15,6 +16,7 @@ export function LiveCameraPage() {
   const [capturing, setCapturing] = useState(false);
   const [error, setError] = useState('');
   const [result, setResult] = useState<ClassificationResult | null>(null);
+  const [boxes, setBoxes] = useState<OverlayBox[]>([]);
 
   const stopCamera = () => {
     streamRef.current?.getTracks().forEach((t) => t.stop());
@@ -82,6 +84,16 @@ export function LiveCameraPage() {
       if (!blob) throw new Error('Failed to capture frame.');
       const res = await api.classifyCameraFrame(blob);
       setResult(res);
+      setBoxes([
+        {
+          label: res.display_name,
+          confidence: res.confidence,
+          x1: Math.round(canvas.width * 0.1),
+          y1: Math.round(canvas.height * 0.1),
+          x2: Math.round(canvas.width * 0.9),
+          y2: Math.round(canvas.height * 0.9),
+        },
+      ]);
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Frame classification failed.');
     } finally {
@@ -104,6 +116,7 @@ export function LiveCameraPage() {
         <Card className="space-y-4">
           <div className="relative overflow-hidden rounded-xl bg-slate-900 aspect-video flex items-center justify-center">
             <video ref={videoRef} playsInline muted className={`h-full w-full object-cover ${active ? '' : 'hidden'}`} />
+            {active && <BoundingBoxOverlay boxes={boxes} sourceWidth={640} sourceHeight={480} />}
             {!active && (
               <div className="text-center text-slate-400">
                 <Camera className="mx-auto mb-2 h-10 w-10" />
