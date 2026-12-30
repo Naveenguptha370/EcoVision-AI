@@ -9,9 +9,9 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
-from pathlib import Path
 import sys
 import urllib.request
+from pathlib import Path
 
 REGISTRY_PATH = Path(__file__).resolve().parent / "dataset_registry.json"
 RAW_DIR = Path(__file__).resolve().parent / "raw"
